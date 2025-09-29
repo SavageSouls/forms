@@ -1,13 +1,9 @@
 /* SimplePage.jsx */
 import React from "react";
+import EmailInput from "../components/EmailInput/EmailInput";
 export default class SimplePage extends React.Component {
     state = {
         email: ''
-    }
-
-    setEmail = function(email){
-        console.log('setEmail email', email)
-        this.setState({email})
     }
 
     handleFormSubmit = e => {
@@ -21,16 +17,17 @@ export default class SimplePage extends React.Component {
         console.log('handleEmailBlur e', e)
     }
 
+    handleEmailChange = email => {
+        console.log('handleEmailChange email', email)
+        this.setState({email})
+    }
+
     render() {
         return (
             <div id="content-simple" className="tab-content active">
             <h2>Simple Email Form</h2>
                 <form onSubmit={this.handleFormSubmit}>
-                    <label htmlFor="simpleEmail">Email address:</label>
-                    <input type="email" id="simpleEmail" name="simpleEmail" placeholder="name@example.com" required autoComplete="on" 
-                        onChange={e=>this.setEmail(e.target?.value)}
-                        onBlur={this.handleEmailBlur}    
-                    />
+                    <EmailInput onEmailChange={this.handleEmailChange} />
                     <button type="submit">Submit</button>
                     <input type="reset" value={"Reset"}/>
                 </form>

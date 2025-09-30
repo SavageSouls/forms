@@ -1,10 +1,36 @@
 import React from "react";
+import InputField from "../components/InputField/InputField";
 export default class AdvancedPage extends React.Component {
+    state = {
+        advText: '',
+        advEmail: '',
+        advTel: '',
+    }
+
+    handleAdvTextValueChange = advText => this.setState({advText})
+    handleAdvEmailValueChange = advEmail => this.setState({advEmail})
+    handleAdvTelValueChange = advTel => {
+        let result = 'error in tel: '+advTel
+        if(advTel.length>=1)
+            result = advTel
+        this.setState({advTel})
+        return result
+    }
+
     render() {
         return (
             <div id="content-advanced" className="tab-content active">
                 <h2>Advanced Form Elements</h2>
                 <form autoComplete="on">
+                    <div className="form-row">
+                        <InputField
+                            type="text"
+                            name="adv-text"
+                            label="Text:"
+                            placeholder="Text input sample"
+                            onValueChange={this.handleAdvTextValueChange}
+                        />
+                    </div>
                     <div className="form-row">
                         <label htmlFor="adv-text">Text:</label>
                         <input type="text" id="adv-text" name="adv-text" placeholder="Text input sample" />
@@ -49,8 +75,26 @@ export default class AdvancedPage extends React.Component {
                         <input type="datetime-local" id="adv-datetime" name="adv-datetime" />
                     </div>
                     <div className="form-row">
+                        <InputField 
+                            type="email"
+                            name="adv-email"
+                            label="Email:"
+                            placeholder="example@mail.com"
+                            onValueChange={this.handleAdvEmailValueChange}
+                        />
+                    </div>
+                    <div className="form-row">
                         <label htmlFor="adv-email">Email:</label>
                         <input type="email" id="adv-email" name="adv-email" placeholder="example@mail.com" />
+                    </div>
+                    <div className="form-row">
+                        <InputField 
+                            type="tel"
+                            name="adv-tel"
+                            label="Telephone:"
+                            placeholder="+36 20 123 4567"
+                            onValueChange={this.handleAdvTelValueChange}
+                        />
                     </div>
                     <div className="form-row">
                         <label htmlFor="adv-tel">Telephone:</label>
@@ -90,5 +134,10 @@ export default class AdvancedPage extends React.Component {
                 </form>
             </div>
         )
+    }
+
+    componentDidUpdate(prevState, prevProps){
+        console.log('AdvancedPage state prev next', prevState, this.state)
+        console.log('AdvancedPage props prev next', prevProps, this.props)
     }
 }

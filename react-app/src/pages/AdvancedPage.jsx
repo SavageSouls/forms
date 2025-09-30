@@ -1,10 +1,13 @@
 import React from "react";
 import InputField from "../components/InputField/InputField";
+import Checkbox from "../components/Checkbox/Checkbox";
 export default class AdvancedPage extends React.Component {
     state = {
         advText: '',
         advEmail: '',
         advTel: '',
+
+        "adv-checkbox1": false,
     }
 
     handleAdvTextValueChange = advText => this.setState({advText})
@@ -15,6 +18,12 @@ export default class AdvancedPage extends React.Component {
             result = advTel
         this.setState({advTel})
         return result
+    }
+    handleCheckToggle = toggledCheckbox => {
+        console.log('handleCheckToggle toggledCheckbox', toggledCheckbox)
+        const newState = {...this.state}
+        newState[toggledCheckbox] = !this.state[toggledCheckbox]
+        this.setState(newState)
     }
 
     render() {
@@ -32,12 +41,13 @@ export default class AdvancedPage extends React.Component {
                         />
                     </div>
                     <div className="form-row">
-                        <label htmlFor="adv-text">Text:</label>
-                        <input type="text" id="adv-text" name="adv-text" placeholder="Text input sample" />
-                    </div>
-                    <div className="form-row">
                         <label>Checkbox:</label>
                         <div className="checkbox-group">
+                            <Checkbox
+                                name="adv-checkbox1"
+                                label="Item 1"
+                                oncCheckToggle={toggledCheckbox=>this.handleCheckToggle(toggledCheckbox)}
+                            />
                             <input type="checkbox" id="adv-checkbox1" name="adv-checkbox1" /><label htmlFor="adv-checkbox1">Item 1</label>
                             <input type="checkbox" id="adv-checkbox2" name="adv-checkbox2" /><label htmlFor="adv-checkbox2">Item 2</label>
                         </div>
@@ -84,10 +94,6 @@ export default class AdvancedPage extends React.Component {
                         />
                     </div>
                     <div className="form-row">
-                        <label htmlFor="adv-email">Email:</label>
-                        <input type="email" id="adv-email" name="adv-email" placeholder="example@mail.com" />
-                    </div>
-                    <div className="form-row">
                         <InputField 
                             type="tel"
                             name="adv-tel"
@@ -95,10 +101,6 @@ export default class AdvancedPage extends React.Component {
                             placeholder="+36 20 123 4567"
                             onValueChange={this.handleAdvTelValueChange}
                         />
-                    </div>
-                    <div className="form-row">
-                        <label htmlFor="adv-tel">Telephone:</label>
-                        <input type="tel" id="adv-tel" name="adv-tel" placeholder="+36 20 123 4567" />
                     </div>
                     <div className="form-row">
                         <label htmlFor="adv-hidden">Hidden value:</label>
